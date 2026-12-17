@@ -1,0 +1,12 @@
+     1	// Isolated k! loop from choose_factorials_do_while.qc. k=6 gives 720.
+     2	// Valid bounds: 0 <= k <= 12.
+     3	let k = 6;
+     4	let factorialK = 1;
+     5	let i = 2;
+     6	if (k >= 2) {
+     7	    do {
+     8	        factorialK = factorialK * i;
+     9	        i = i + 1;
+    10	    } while (i <= k);
+    11	}
+    12	print(factorialK);

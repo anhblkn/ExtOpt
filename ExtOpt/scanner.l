@@ -23,6 +23,7 @@ BADNUM ({DIGIT}[A-Za-z0-9_.]*|"."{DIGIT}[A-Za-z0-9_.]*)
 "else"      { return KW_ELSE; }
 "while"     { return KW_WHILE; }
 "for"       { return KW_FOR; }
+"do"        { return KW_DO; }  /* Part IV: exact keyword; "done", "do2" stay IDENT (longest match) */
 {IDENT}     { return leaf("Identifier", IDENTIFIER); }
 {HEX}       { return leaf("Integer", INT_LITERAL); }
 {DIGIT}+    { return leaf("Integer", INT_LITERAL); }

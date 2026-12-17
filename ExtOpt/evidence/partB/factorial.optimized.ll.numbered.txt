@@ -1,0 +1,16 @@
+     1	; ModuleID = 'build/factorial.raw.ll'
+     2	source_filename = "build/factorial.raw.ll"
+     3	
+     4	@.fmt.int = private unnamed_addr constant [4 x i8] c"%d\0A\00"
+     5	
+     6	; Function Attrs: nofree nounwind
+     7	declare noundef i32 @printf(ptr nocapture noundef readonly, ...) local_unnamed_addr #0
+     8	
+     9	; Function Attrs: nofree nounwind
+    10	define noundef i32 @main() local_unnamed_addr #0 {
+    11	entry:
+    12	  %0 = tail call i32 (ptr, ...) @printf(ptr nonnull dereferenceable(1) @.fmt.int, i32 720)
+    13	  ret i32 0
+    14	}
+    15	
+    16	attributes #0 = { nofree nounwind }

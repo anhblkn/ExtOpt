@@ -1,0 +1,34 @@
+# environment
+Linux x86_64
+Ubuntu LLVM version 18.1.3
+Ubuntu LLVM version 18.1.3
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+dot - graphviz version 2.43.0 (0)
+# Part A: focused do-while loop (examples/factorial_focus_do_while.qc)
+$ ./build/quectoc --emit-llvm examples/factorial_focus_do_while.qc
+$ opt-18 -passes=verify -disable-output evidence/partA/factorial_focus_do_while.ll
+   verify: OK
+$ opt-18 -passes=dot-cfg -disable-output evidence/partA/factorial_focus_do_while.ll   # -> evidence/partA/factorial_focus_do_while.cfg.dot (.svg, .png via dot)
+$ python3 scripts/annotate_cfg.py ...cfg.dot ...cfg.annotated.dot   # role labels added
+$ llc-18 -O0 -mtriple=x86_64-pc-linux-gnu -relocation-model=pic --x86-asm-syntax=att evidence/partA/factorial_focus_do_while.ll -o evidence/partA/factorial_focus_do_while.s
+$ cc evidence/partA/factorial_focus_do_while.s -o evidence/partA/factorial_focus_do_while.exe
+$ ./evidence/partA/factorial_focus_do_while.exe   # -> 720 exit status 0 
+$ make -s test
+---- 18 passed, 0 failed, 0 skipped
+   choose original and do-while outputs identical
+# Part B: loop choice do-while (examples/factorial_focus_do_while.qc), k = 6
+$ ./build/quectoc --emit-llvm examples/factorial_focus_do_while.qc
+$ opt-18 -S -passes=default<O1> build/factorial.raw.ll -o build/factorial.optimized.ll
+$ opt-18 -passes=verify -disable-output build/factorial.raw.ll
+   verify raw: OK
+$ opt-18 -passes=dot-cfg -disable-output evidence/partB/factorial.raw.ll   # -> evidence/partB/factorial.raw.cfg.dot (.svg, .png via dot)
+$ llc-18 -O0 -mtriple=x86_64-pc-linux-gnu -relocation-model=pic --x86-asm-syntax=att evidence/partB/factorial.raw.ll -o evidence/partB/factorial.raw.s
+$ cc evidence/partB/factorial.raw.s -o evidence/partB/factorial.raw.exe
+$ ./evidence/partB/factorial.raw.exe   # -> 720 exit status 0 
+$ opt-18 -passes=verify -disable-output build/factorial.optimized.ll
+   verify optimized: OK
+$ opt-18 -passes=dot-cfg -disable-output evidence/partB/factorial.optimized.ll   # -> evidence/partB/factorial.optimized.cfg.dot (.svg, .png via dot)
+$ llc-18 -O0 -mtriple=x86_64-pc-linux-gnu -relocation-model=pic --x86-asm-syntax=att evidence/partB/factorial.optimized.ll -o evidence/partB/factorial.optimized.s
+$ cc evidence/partB/factorial.optimized.s -o evidence/partB/factorial.optimized.exe
+$ ./evidence/partB/factorial.optimized.exe   # -> 720 exit status 0 
+# done

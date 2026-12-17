@@ -1,0 +1,15 @@
+CHOOSE USING THREE FACTORIALS
+n:
+10
+k:
+6
+n!:
+3628800
+k!:
+720
+(n-k)!:
+24
+Denominator k! * (n-k)!:
+17280
+Choose(n,k):
+210

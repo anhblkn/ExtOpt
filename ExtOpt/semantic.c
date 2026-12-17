@@ -183,11 +183,14 @@ void semantic_statement(SemanticState *s, AstNode *n)
         Type t = ready(s, child(n, "value"));
         if (t != TYPE_ERROR && t != TYPE_INT && t != TYPE_STRING)
             report(s, n, "TYPE", "print");
-    } else if (is(n, "If") || is(n, "While") || is(n, "For")) {
+    } else if (is(n, "If") || is(n, "While") || is(n, "For") || is(n, "DoWhile")) {
         Type t = ready(s, child(n, "condition"));
         if (t != TYPE_BOOL && t != TYPE_ERROR) report(s, n, "TYPE", "condition");
         /* Header assignments and all bodies were checked by earlier actions.
-         * In a For, header checks precede the body. Do not execute or revisit. */
+         * In a For, header checks precede the body. In a DoWhile (Part IV) the
+         * body block closed its scope before the trailing condition was
+         * reduced, so the condition was resolved in the enclosing scope.
+         * Do not execute or revisit. */
     } else s->internal_error = 1;
     if (s->trace) fprintf(s->trace, "SEM_TRACE checked %s n%zu\n", n->kind, n->id);
 }

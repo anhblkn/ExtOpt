@@ -151,6 +151,16 @@ static void statement(Generator *g, const AstNode *n) {
         emit(g, "  br i1 %s, label %%while.body.%zu, label %%while.end.%zu\n\nwhile.body.%zu:\n", v.operand, label, label, label);
         statement(g, child(n, "body"));
         emit(g, "  br label %%while.cond.%zu\n\nwhile.end.%zu:\n", label, label);
+    } else if (is(n, "DoWhile")) {
+        /* Part IV: entry falls into the body; the test follows the body and its
+         * true edge (the repeat edge) returns to the same body block. */
+        size_t label = ++g->label;
+        emit(g, "  br label %%do.body.%zu\n\ndo.body.%zu:\n", label, label);
+        statement(g, child(n, "body"));
+        emit(g, "  br label %%do.cond.%zu\n\ndo.cond.%zu:\n", label, label);
+        Value v = expression(g, child(n, "condition"));
+        if (v.type != TYPE_BOOL) fail(g, 2, "CODEGEN_INTERNAL condition type");
+        emit(g, "  br i1 %s, label %%do.body.%zu, label %%do.end.%zu\n\ndo.end.%zu:\n", v.operand, label, label, label);
     } else if (is(n, "For")) {
         size_t label = ++g->label;
         statement(g, child(n, "initial"));

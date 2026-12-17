@@ -32,6 +32,7 @@ static AstNode *two(const char *kind, const char *text,
  * No %destructor frees nodes: main.c destroys the entire Ast on every exit. */
 %locations
 %token KW_IF KW_ELSE KW_WHILE KW_FOR
+%token KW_DO   /* Part IV: do { ... } while (condition); */
 %token STRING_BEGIN STRING_END
 %token <node> STRING_TEXT
 %token EQ NE LT LE GT GE STAR SLASH PERCENT LBRACE RBRACE
@@ -98,6 +99,14 @@ statement:
         if (parse_context.semantic.internal_error) YYNOMEM;
     }
 
+  /* Part IV: the body block is reduced (and its scope closed) before the
+   * trailing condition is parsed, so body-local names are not visible in it. */
+  | KW_DO block KW_WHILE LPAREN condition RPAREN SEMICOLON {
+        $$ = two("DoWhile", NULL, "body", $2, "condition", $5);
+        if (!$$) YYNOMEM;
+        semantic_statement(&parse_context.semantic, $$);
+        if (parse_context.semantic.internal_error) YYNOMEM;
+    }
   | KW_INT IDENTIFIER SEMICOLON {
         $$ = one("Declaration", "int", "name", $2);
         if (!$$) YYNOMEM;

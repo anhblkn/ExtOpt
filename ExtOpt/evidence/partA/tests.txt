@@ -1,0 +1,20 @@
+$ make -s test
+PASS  do_once
+PASS  do_many
+PASS  do_missing_semicolon
+PASS  do_scope_error
+PASS  focus_k0
+PASS  focus_k1
+PASS  focus_k6
+PASS  focus_while_k6
+PASS  focus_for_k6
+PASS  do_nested_labels
+PASS  do_keyword_prefix
+PASS  do_body_without_braces
+PASS  do_condition_without_comparison
+PASS  while_loop
+PASS  for_loop
+PASS  if_else
+PASS  choose_original
+PASS  choose_do_while
+---- 18 passed, 0 failed, 0 skipped
